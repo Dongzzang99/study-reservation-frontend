@@ -39,6 +39,23 @@ npm run dev
 http://localhost:5173
 ```
 
+## 환경변수
+
+프로젝트 루트에 `.env` 파일을 만들고 아래 값을 설정합니다.
+
+```env
+VITE_API_BASE_URL=https://studyroom-reservation-production-2072.up.railway.app/api
+VITE_TOSS_CLIENT_KEY=토스_클라이언트_키
+```
+
+배포 플랫폼에도 같은 환경변수를 등록해야 합니다.
+
+주의:
+
+- `VITE_API_BASE_URL`은 `/api`까지 포함해야 합니다.
+- 토스 시크릿 키는 프론트에 넣지 않습니다.
+- `.env`는 커밋하지 않습니다.
+
 ## 주요 라우트
 
 | 경로                     | 설명                       |
