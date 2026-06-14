@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getMyInfo, login } from '../api/authApi'
-import { getObjectFromResponse } from '../api/responseUtils'
-import { setAuthUser } from '../utils/authStorage'
+import { login } from '../api/authApi'
+import { useAuth } from '../contexts/useAuth'
 
-const getAccessToken = (data) => {
+const extractAccessToken = (data) => {
   return (
     data?.accessToken ??
     data?.token ??
@@ -17,6 +16,7 @@ const getAccessToken = (data) => {
 
 function LoginPage() {
   const navigate = useNavigate()
+  const { loginWithToken } = useAuth()
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -40,19 +40,14 @@ function LoginPage() {
 
     try {
       const response = await login(formData)
-      const accessToken = getAccessToken(response.data)
+      const accessToken = extractAccessToken(response.data)
 
       if (!accessToken) {
         console.error('Login response does not include access token:', response.data)
         throw new Error('Access token is missing.')
       }
 
-      setAuthUser({ accessToken })
-
-      const myInfoResponse = await getMyInfo()
-      const member = getObjectFromResponse(myInfoResponse.data)
-
-      setAuthUser({ accessToken, role: member?.role })
+      await loginWithToken(accessToken)
       navigate('/rooms')
     } catch (error) {
       console.error('Login failed:', {

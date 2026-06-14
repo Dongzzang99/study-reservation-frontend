@@ -1,8 +1,5 @@
-import { useEffect, useState } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { getMyInfo } from '../../api/authApi'
-import { getObjectFromResponse } from '../../api/responseUtils'
-import { clearAuthUser, getAccessToken, getUserRole, isAdminUser } from '../../utils/authStorage'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../contexts/useAuth'
 
 const defaultNavItems = [
   { to: '/rooms', label: '스터디룸' },
@@ -11,47 +8,21 @@ const defaultNavItems = [
 const adminNavItems = [
   { to: '/admin/rooms', label: '방 관리' },
   { to: '/admin/reservations', label: '예약 관리' },
+  { to: '/admin/chat', label: '문의 채팅' },
 ]
 
 function Header() {
-  const location = useLocation()
   const navigate = useNavigate()
-  const [role, setRole] = useState(getUserRole())
-  const isLoggedIn = Boolean(getAccessToken())
-  const storedRole = getUserRole()
-  const effectiveRole = role || storedRole
-
-  useEffect(() => {
-    if (!isLoggedIn) {
-      return
-    }
-
-    if (getUserRole() || role) {
-      return
-    }
-
-    const fetchMyInfo = async () => {
-      try {
-        const response = await getMyInfo()
-        const member = getObjectFromResponse(response.data)
-        const fetchedRole = member?.role ?? ''
-
-        if (fetchedRole) {
-          localStorage.setItem('userRole', fetchedRole)
-        }
-
-        setRole(fetchedRole)
-      } catch {
-        setRole('')
-      }
-    }
-
-    fetchMyInfo()
-  }, [isLoggedIn, location.pathname, role])
+  const { isAuthenticated, isAuthLoading, logout, role } = useAuth()
 
   const handleLogout = () => {
-    clearAuthUser()
-    setRole('')
+    const shouldLogout = window.confirm('로그아웃 하시겠습니까?')
+
+    if (!shouldLogout) {
+      return
+    }
+
+    logout()
     navigate('/login')
   }
 
@@ -75,7 +46,7 @@ function Header() {
               {item.label}
             </NavLink>
           ))}
-          {(effectiveRole === 'ADMIN' || isAdminUser()) &&
+          {role === 'ADMIN' &&
             adminNavItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -89,7 +60,7 @@ function Header() {
                 {item.label}
               </NavLink>
             ))}
-          {isLoggedIn ? (
+          {!isAuthLoading && isAuthenticated ? (
             <>
               <NavLink
                 to="/me"

@@ -11,6 +11,57 @@ const getRoomName = (reservation) => {
   )
 }
 
+const normalizeTime = (time) => {
+  if (typeof time !== 'string') {
+    return ''
+  }
+
+  return time.length === 5 ? `${time}:00` : time
+}
+
+const getReservationDate = (reservation) => {
+  return reservation.reservationDate ?? reservation.date ?? ''
+}
+
+const compareReservationDateTime = (firstReservation, secondReservation) => {
+  const firstDate = getReservationDate(firstReservation)
+  const secondDate = getReservationDate(secondReservation)
+
+  if (!firstDate && !secondDate) {
+    return 0
+  }
+
+  if (!firstDate) {
+    return 1
+  }
+
+  if (!secondDate) {
+    return -1
+  }
+
+  const dateCompareResult = secondDate.localeCompare(firstDate)
+
+  if (dateCompareResult !== 0) {
+    return dateCompareResult
+  }
+
+  const startTimeCompareResult = normalizeTime(secondReservation.startTime).localeCompare(
+    normalizeTime(firstReservation.startTime),
+  )
+
+  if (startTimeCompareResult !== 0) {
+    return startTimeCompareResult
+  }
+
+  return normalizeTime(secondReservation.endTime).localeCompare(
+    normalizeTime(firstReservation.endTime),
+  )
+}
+
+const sortReservationsByDateTime = (reservations) => {
+  return [...reservations].sort(compareReservationDateTime)
+}
+
 function MyReservationsPage() {
   const [reservations, setReservations] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -23,7 +74,11 @@ function MyReservationsPage() {
 
     try {
       const response = await getMyReservations()
-      setReservations(getItemsFromResponse(response.data, ['reservations']))
+      setReservations(
+        sortReservationsByDateTime(
+          getItemsFromResponse(response.data, ['reservations']),
+        ),
+      )
     } catch {
       setErrorMessage('예약 내역을 불러오지 못했습니다.')
     } finally {
@@ -35,7 +90,11 @@ function MyReservationsPage() {
     const fetchMyReservations = async () => {
       try {
         const response = await getMyReservations()
-        setReservations(getItemsFromResponse(response.data, ['reservations']))
+        setReservations(
+          sortReservationsByDateTime(
+            getItemsFromResponse(response.data, ['reservations']),
+          ),
+        )
       } catch {
         setErrorMessage('예약 내역을 불러오지 못했습니다.')
       } finally {

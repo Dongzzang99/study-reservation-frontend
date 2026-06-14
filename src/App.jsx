@@ -1,10 +1,12 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
+import AdminChatPage from './pages/admin/AdminChatPage'
 import AdminReservationPage from './pages/admin/AdminReservationPage'
 import AdminRoomPage from './pages/admin/AdminRoomPage'
 import LoginPage from './pages/LoginPage'
 import MyInfoPage from './pages/MyInfoPage'
 import MyReservationsPage from './pages/MyReservationsPage'
+import PaymentPage from './pages/PaymentPage'
 import RoomDetailPage from './pages/RoomDetailPage'
 import RoomListPage from './pages/RoomListPage'
 import SignupPage from './pages/SignupPage'
@@ -25,6 +27,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/me" element={<MyInfoPage />} />
             <Route path="/my-reservations" element={<MyReservationsPage />} />
+            <Route path="/rooms/:roomId/payment" element={<PaymentPage />} />
           </Route>
           <Route element={<ProtectedRoute requiredRole="ADMIN" />}>
             <Route path="/admin/rooms" element={<AdminRoomPage />} />
@@ -32,6 +35,7 @@ function App() {
               path="/admin/reservations"
               element={<AdminReservationPage />}
             />
+            <Route path="/admin/chat" element={<AdminChatPage />} />
           </Route>
         </Route>
       </Routes>

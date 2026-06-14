@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom'
+import AdminChatWidget from '../components/common/AdminChatWidget'
 import Header from '../components/common/Header'
 
 function MainLayout() {
@@ -8,6 +9,7 @@ function MainLayout() {
       <main className="app-main">
         <Outlet />
       </main>
+      <AdminChatWidget />
     </div>
   )
 }

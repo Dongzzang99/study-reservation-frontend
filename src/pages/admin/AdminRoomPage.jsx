@@ -8,6 +8,7 @@ const initialFormData = {
   description: '',
   location: '',
   capacity: '',
+  hourlyPrice: '',
 }
 
 function AdminRoomPage() {
@@ -69,6 +70,7 @@ function AdminRoomPage() {
         description: formData.description,
         location: formData.location,
         capacity: Number(formData.capacity),
+        hourlyPrice: Number(formData.hourlyPrice),
         status: 'AVAILABLE',
       }
 
@@ -80,6 +82,7 @@ function AdminRoomPage() {
           description: roomData.description,
           location: roomData.location,
           capacity: roomData.capacity,
+          hourlyPrice: roomData.hourlyPrice,
         })
       }
 
@@ -112,6 +115,7 @@ function AdminRoomPage() {
         description: room?.description ?? '',
         location: room?.location ?? '',
         capacity: room?.capacity ? String(room.capacity) : '',
+        hourlyPrice: room?.hourlyPrice ? String(room.hourlyPrice) : '',
       })
     } catch {
       setErrorMessage('스터디룸 상세 정보를 불러오지 못했습니다.')
@@ -197,18 +201,34 @@ function AdminRoomPage() {
             />
           </label>
 
-          <label className="form-field" htmlFor="room-capacity">
-            <span>수용 인원</span>
-            <input
-              id="room-capacity"
-              name="capacity"
-              type="number"
-              min="1"
-              value={formData.capacity}
-              onChange={handleChange}
-              required
-            />
-          </label>
+          <div className="form-grid">
+            <label className="form-field" htmlFor="room-capacity">
+              <span>수용 인원</span>
+              <input
+                id="room-capacity"
+                name="capacity"
+                type="number"
+                min="1"
+                value={formData.capacity}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            <label className="form-field" htmlFor="room-hourly-price">
+              <span>시간당 금액</span>
+              <input
+                id="room-hourly-price"
+                name="hourlyPrice"
+                type="number"
+                min="0"
+                step="100"
+                value={formData.hourlyPrice}
+                onChange={handleChange}
+                required
+              />
+            </label>
+          </div>
 
           {successMessage && (
             <p className="form-success">{successMessage}</p>
