@@ -6,7 +6,9 @@ import AdminRoomPage from './pages/admin/AdminRoomPage'
 import LoginPage from './pages/LoginPage'
 import MyInfoPage from './pages/MyInfoPage'
 import MyReservationsPage from './pages/MyReservationsPage'
+import PaymentFailPage from './pages/PaymentFailPage'
 import PaymentPage from './pages/PaymentPage'
+import PaymentSuccessPage from './pages/PaymentSuccessPage'
 import RoomDetailPage from './pages/RoomDetailPage'
 import RoomListPage from './pages/RoomListPage'
 import SignupPage from './pages/SignupPage'
@@ -28,6 +30,8 @@ function App() {
             <Route path="/me" element={<MyInfoPage />} />
             <Route path="/my-reservations" element={<MyReservationsPage />} />
             <Route path="/rooms/:roomId/payment" element={<PaymentPage />} />
+            <Route path="/payments/success" element={<PaymentSuccessPage />} />
+            <Route path="/payments/fail" element={<PaymentFailPage />} />
           </Route>
           <Route element={<ProtectedRoute requiredRole="ADMIN" />}>
             <Route path="/admin/rooms" element={<AdminRoomPage />} />

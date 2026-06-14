@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { login } from '../api/authApi'
-import { useAuth } from '../contexts/useAuth'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { login } from "../api/authApi";
+import { useAuth } from "../contexts/useAuth";
 
 const extractAccessToken = (data) => {
   return (
@@ -11,55 +11,58 @@ const extractAccessToken = (data) => {
     data?.data?.token ??
     data?.result?.accessToken ??
     data?.result?.token
-  )
-}
+  );
+};
 
 function LoginPage() {
-  const navigate = useNavigate()
-  const { loginWithToken } = useAuth()
+  const navigate = useNavigate();
+  const { loginWithToken } = useAuth();
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  })
-  const [errorMessage, setErrorMessage] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
+    email: "",
+    password: "",
+  });
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
-    const { name, value } = event.target
+    const { name, value } = event.target;
 
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: value,
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = async (event) => {
-    event.preventDefault()
-    setErrorMessage('')
-    setIsSubmitting(true)
+    event.preventDefault();
+    setErrorMessage("");
+    setIsSubmitting(true);
 
     try {
-      const response = await login(formData)
-      const accessToken = extractAccessToken(response.data)
+      const response = await login(formData);
+      const accessToken = extractAccessToken(response.data);
 
       if (!accessToken) {
-        console.error('Login response does not include access token:', response.data)
-        throw new Error('Access token is missing.')
+        console.error(
+          "Login response does not include access token:",
+          response.data,
+        );
+        throw new Error("Access token is missing.");
       }
 
-      await loginWithToken(accessToken)
-      navigate('/rooms')
+      await loginWithToken(accessToken);
+      navigate("/rooms");
     } catch (error) {
-      console.error('Login failed:', {
+      console.error("Login failed:", {
         status: error.response?.status,
         data: error.response?.data,
         message: error.message,
-      })
-      setErrorMessage('이메일 또는 비밀번호를 확인해주세요.')
+      });
+      setErrorMessage("이메일 또는 비밀번호를 확인해주세요.");
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <section className="auth-page">
@@ -98,13 +101,17 @@ function LoginPage() {
 
           {errorMessage && <p className="form-error">{errorMessage}</p>}
 
-          <button className="primary-button" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? '로그인 중...' : '로그인'}
+          <button
+            className="primary-button"
+            type="submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "로그인 중..." : "로그인"}
           </button>
         </form>
       </div>
     </section>
-  )
+  );
 }
 
-export default LoginPage
+export default LoginPage;

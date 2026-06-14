@@ -604,6 +604,13 @@ h1 {
   line-height: 1.45;
 }
 
+.reservation-card__actions {
+  display: flex;
+  min-width: 136px;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .my-info-panel {
   width: min(680px, 100%);
   border: 1px solid #e5e7eb;
@@ -739,6 +746,76 @@ h1 {
 .payment-back-link {
   margin-top: 16px;
   text-decoration: none;
+}
+
+.payment-result-page {
+  display: flex;
+  min-height: calc(100vh - 153px);
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-result-panel {
+  display: grid;
+  gap: 18px;
+  width: min(560px, 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 36px;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.payment-result-panel--error {
+  border-color: #fecaca;
+}
+
+.payment-result-panel h1 {
+  font-size: 30px;
+}
+
+.payment-result-panel p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.payment-result-panel a {
+  text-decoration: none;
+}
+
+.payment-result-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  text-align: left;
+}
+
+.payment-result-list div {
+  display: grid;
+  gap: 6px;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  background: #f9fafb;
+  padding: 14px;
+}
+
+.payment-result-list dt {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.payment-result-list dd {
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .status-badge {
@@ -1334,6 +1411,10 @@ h1 {
     flex-direction: column;
   }
 
+  .reservation-card__actions {
+    width: 100%;
+  }
+
   .reservation-card__details {
     grid-template-columns: 1fr;
   }
@@ -1357,6 +1438,19 @@ h1 {
   .payment-summary-list div {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .payment-result-page {
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  .payment-result-panel {
+    padding: 26px;
+  }
+
+  .payment-result-panel h1 {
+    font-size: 26px;
   }
 
   .auth-page {

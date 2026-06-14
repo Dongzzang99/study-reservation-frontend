@@ -8,6 +8,10 @@ export const getReservationPaymentPreview = (reservationData) => {
   return axiosInstance.post('/reservations/payment-preview', reservationData)
 }
 
+export const retryReservationPayment = (reservationId) => {
+  return axiosInstance.post(`/reservations/${reservationId}/payment-retry`)
+}
+
 export const getMyReservations = (params) => {
   return axiosInstance.get('/reservations/me', { params })
 }

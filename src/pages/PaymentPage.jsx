@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import {
   createReservation,
   getReservationPaymentPreview,
 } from '../api/reservationApi'
 import { getObjectFromResponse } from '../api/responseUtils'
+import { requestTossReservationPayment } from '../utils/tossPaymentRequest'
 
 const purposeOptions = [
   '개인 공부',
@@ -43,10 +44,18 @@ const getReservationErrorMessage = (error) => {
   )
 }
 
+const getTossPaymentRequest = (responseData) => {
+  const reservationResponse = getObjectFromResponse(responseData)
+
+  return {
+    reservation: reservationResponse?.reservation,
+    payment: reservationResponse?.payment,
+  }
+}
+
 function PaymentPage() {
   const { roomId } = useParams()
   const location = useLocation()
-  const navigate = useNavigate()
   const reservation = location.state?.reservation
   const [purpose, setPurpose] = useState('')
   const [requestText, setRequestText] = useState('')
@@ -110,7 +119,7 @@ function PaymentPage() {
     setIsSubmitting(true)
 
     try {
-      await createReservation({
+      const response = await createReservation({
         roomId: Number(roomId),
         reservationDate: reservation.reservationDate,
         startTime: reservation.startTime,
@@ -118,9 +127,20 @@ function PaymentPage() {
         purpose,
         requestNote: requestText.trim(),
       })
-      navigate('/my-reservations')
+      const reservationPayment = getTossPaymentRequest(response.data)
+
+      await requestTossReservationPayment({
+        reservation: reservationPayment.reservation,
+        payment: reservationPayment.payment,
+      })
     } catch (error) {
-      setErrorMessage(getReservationErrorMessage(error))
+      if (error.response) {
+        setErrorMessage(getReservationErrorMessage(error))
+      } else {
+        setErrorMessage(
+          error.userMessage || '결제 요청 중 오류가 발생했습니다.',
+        )
+      }
     } finally {
       setIsSubmitting(false)
     }
@@ -183,7 +203,15 @@ function PaymentPage() {
           </div>
 
           {paymentErrorMessage && (
-            <p className="form-error">{paymentErrorMessage}</p>
+            <>
+              <p className="form-error">{paymentErrorMessage}</p>
+              <Link
+                className="secondary-button payment-back-link"
+                to={`/rooms/${roomId}`}
+              >
+                예약 시간 다시 선택
+              </Link>
+            </>
           )}
 
           <label className="form-field" htmlFor="reservation-purpose">
@@ -221,7 +249,7 @@ function PaymentPage() {
             type="submit"
             disabled={isSubmitting || isPaymentLoading || !paymentPreview}
           >
-            {isSubmitting ? '예약 처리 중...' : '결제 및 예약 확정'}
+            {isSubmitting ? '결제창 요청 중...' : '토스페이먼츠로 결제하기'}
           </button>
         </form>
       </div>

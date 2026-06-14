@@ -12,6 +12,28 @@ const getUserName = (reservation) => {
   )
 }
 
+const getUserId = (reservation) => {
+  return (
+    reservation.member?.id ??
+    reservation.memberId ??
+    reservation.member_id ??
+    reservation.memberID ??
+    reservation.memberNo ??
+    reservation.member?.memberId ??
+    reservation.member?.member_id ??
+    reservation.member?.memberID ??
+    reservation.member?.memberNo ??
+    reservation.user?.id ??
+    reservation.userId ??
+    reservation.user_id ??
+    reservation.user?.userId ??
+    reservation.user?.user_id ??
+    reservation.user?.memberId ??
+    reservation.user?.member_id ??
+    'ID 정보 없음'
+  )
+}
+
 const getRoomName = (reservation) => {
   return (
     reservation.roomName ??
@@ -77,11 +99,6 @@ function AdminReservationPage() {
     })
   }
 
-  const handleResetFilters = () => {
-    setFilters({ date: '', roomId: '' })
-    fetchAdminReservations()
-  }
-
   return (
     <section className="admin-page">
       <div className="page-header">
@@ -117,14 +134,6 @@ function AdminReservationPage() {
           <button className="primary-button" type="submit" disabled={isLoading}>
             조회
           </button>
-          <button
-            className="secondary-button"
-            type="button"
-            onClick={handleResetFilters}
-            disabled={isLoading}
-          >
-            초기화
-          </button>
         </div>
       </form>
 
@@ -143,6 +152,7 @@ function AdminReservationPage() {
           <table className="admin-table">
             <thead>
               <tr>
+                <th>예약자 ID</th>
                 <th>예약자 이름</th>
                 <th>방 이름</th>
                 <th>날짜</th>
@@ -158,6 +168,7 @@ function AdminReservationPage() {
 
                 return (
                   <tr key={reservationId ?? `admin-reservation-${index}`}>
+                    <td>{getUserId(reservation)}</td>
                     <td>{getUserName(reservation)}</td>
                     <td>{getRoomName(reservation)}</td>
                     <td>
