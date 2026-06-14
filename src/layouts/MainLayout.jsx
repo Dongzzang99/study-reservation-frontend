@@ -1,11 +1,10 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
+import Header from '../components/common/Header'
 
 function MainLayout() {
   return (
     <div className="app-layout">
-      <header className="app-header">
-        <Link to="/">Study Reservation</Link>
-      </header>
+      <Header />
       <main className="app-main">
         <Outlet />
       </main>

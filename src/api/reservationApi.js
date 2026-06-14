@@ -1,0 +1,13 @@
+import axiosInstance from './axiosInstance'
+
+export const createReservation = (reservationData) => {
+  return axiosInstance.post('/reservations', reservationData)
+}
+
+export const getMyReservations = (params) => {
+  return axiosInstance.get('/reservations/me', { params })
+}
+
+export const cancelReservation = (reservationId) => {
+  return axiosInstance.patch(`/reservations/${reservationId}/cancel`)
+}
